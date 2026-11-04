@@ -4656,6 +4656,53 @@
         ]
       }
     },
+    "/flow/desktop-api-key": {
+      "post": {
+        "tags": [
+          "flow"
+        ],
+        "summary": "Create Flow Desktop Api Key",
+        "description": "Mint or acknowledge a Flow desktop Public API key for the registered device.",
+        "operationId": "create_flow_desktop_api_key_flow_desktop_api_key_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FlowDesktopApiKeyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FlowDesktopApiKeyResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
+      }
+    },
     "/flow/download-url": {
       "post": {
         "tags": [
@@ -4850,53 +4897,13 @@
       }
     },
     "/flow/mcp/{profile_id}/mcp": {
-      "post": {
+      "get": {
         "tags": [
           "flow-mcp"
         ],
         "summary": "Relay Http Mcp",
         "description": "Streamable HTTP MCP ingress (S5) — forwards to desktop {local_path}/mcp.",
-        "operationId": "relay_http_mcp_flow_mcp__profile_id__mcp_post",
-        "parameters": [
-          {
-            "name": "profile_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid",
-              "title": "Profile Id"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      },
-      "delete": {
-        "tags": [
-          "flow-mcp"
-        ],
-        "summary": "Relay Http Mcp",
-        "description": "Streamable HTTP MCP ingress (S5) — forwards to desktop {local_path}/mcp.",
-        "operationId": "relay_http_mcp_flow_mcp__profile_id__mcp_post",
+        "operationId": "relay_http_mcp_flow_mcp__profile_id__mcp_get",
         "parameters": [
           {
             "name": "profile_id",
@@ -4936,7 +4943,7 @@
         ],
         "summary": "Relay Http Mcp",
         "description": "Streamable HTTP MCP ingress (S5) — forwards to desktop {local_path}/mcp.",
-        "operationId": "relay_http_mcp_flow_mcp__profile_id__mcp_post",
+        "operationId": "relay_http_mcp_flow_mcp__profile_id__mcp_get",
         "parameters": [
           {
             "name": "profile_id",
@@ -4970,13 +4977,53 @@
           }
         }
       },
-      "get": {
+      "delete": {
         "tags": [
           "flow-mcp"
         ],
         "summary": "Relay Http Mcp",
         "description": "Streamable HTTP MCP ingress (S5) — forwards to desktop {local_path}/mcp.",
-        "operationId": "relay_http_mcp_flow_mcp__profile_id__mcp_post",
+        "operationId": "relay_http_mcp_flow_mcp__profile_id__mcp_get",
+        "parameters": [
+          {
+            "name": "profile_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Profile Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "flow-mcp"
+        ],
+        "summary": "Relay Http Mcp",
+        "description": "Streamable HTTP MCP ingress (S5) — forwards to desktop {local_path}/mcp.",
+        "operationId": "relay_http_mcp_flow_mcp__profile_id__mcp_get",
         "parameters": [
           {
             "name": "profile_id",
@@ -6236,6 +6283,109 @@
           "api_metadata"
         ],
         "title": "DocumentAccessMetadataUpdate"
+      },
+      "FlowDesktopApiKeyRequest": {
+        "properties": {
+          "device_id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Device Id"
+          },
+          "device_name": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Device Name"
+          },
+          "client": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Client"
+          },
+          "app_version": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 32
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "App Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "device_id",
+          "device_name"
+        ],
+        "title": "FlowDesktopApiKeyRequest"
+      },
+      "FlowDesktopApiKeyResponse": {
+        "properties": {
+          "key_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Key Id"
+          },
+          "created": {
+            "type": "boolean",
+            "title": "Created"
+          },
+          "masked_key": {
+            "type": "string",
+            "title": "Masked Key"
+          },
+          "device_id": {
+            "type": "string",
+            "title": "Device Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "expires_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires At"
+          },
+          "api_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Api Key"
+          }
+        },
+        "type": "object",
+        "required": [
+          "key_id",
+          "created",
+          "masked_key",
+          "device_id",
+          "name"
+        ],
+        "title": "FlowDesktopApiKeyResponse"
       },
       "FlowDeviceDeactivateRequest": {
         "properties": {
