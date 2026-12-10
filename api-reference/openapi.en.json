@@ -4416,6 +4416,48 @@
         }
       }
     },
+    "/desktop-auth/exchange": {
+      "post": {
+        "tags": [
+          "desktop-auth"
+        ],
+        "summary": "Exchange Desktop Auth Code",
+        "description": "Redeem an SSO authorization code (signup products in product_supports_sso_code_handoff).",
+        "operationId": "exchange_desktop_auth_code_desktop_auth_exchange_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DesktopAuthExchangeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Token"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/flow/update-info": {
       "get": {
         "tags": [
@@ -4654,6 +4696,48 @@
             "OAuth2PasswordBearer": []
           }
         ]
+      }
+    },
+    "/flow/desktop-auth/exchange": {
+      "post": {
+        "tags": [
+          "flow"
+        ],
+        "summary": "Exchange Flow Desktop Auth Code",
+        "description": "Flow launcher alias: same handler as POST /desktop-auth/exchange, requires flow product on code.",
+        "operationId": "exchange_flow_desktop_auth_code_flow_desktop_auth_exchange_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DesktopAuthExchangeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Token"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/flow/desktop-api-key": {
@@ -4897,13 +4981,53 @@
       }
     },
     "/flow/mcp/{profile_id}/mcp": {
+      "post": {
+        "tags": [
+          "flow-mcp"
+        ],
+        "summary": "Relay Http Mcp",
+        "description": "Streamable HTTP MCP ingress (S5) — forwards to desktop {local_path}/mcp.",
+        "operationId": "relay_http_mcp_flow_mcp__profile_id__mcp_post",
+        "parameters": [
+          {
+            "name": "profile_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Profile Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
       "get": {
         "tags": [
           "flow-mcp"
         ],
         "summary": "Relay Http Mcp",
         "description": "Streamable HTTP MCP ingress (S5) — forwards to desktop {local_path}/mcp.",
-        "operationId": "relay_http_mcp_flow_mcp__profile_id__mcp_get",
+        "operationId": "relay_http_mcp_flow_mcp__profile_id__mcp_post",
         "parameters": [
           {
             "name": "profile_id",
@@ -4943,7 +5067,7 @@
         ],
         "summary": "Relay Http Mcp",
         "description": "Streamable HTTP MCP ingress (S5) — forwards to desktop {local_path}/mcp.",
-        "operationId": "relay_http_mcp_flow_mcp__profile_id__mcp_get",
+        "operationId": "relay_http_mcp_flow_mcp__profile_id__mcp_post",
         "parameters": [
           {
             "name": "profile_id",
@@ -4983,47 +5107,7 @@
         ],
         "summary": "Relay Http Mcp",
         "description": "Streamable HTTP MCP ingress (S5) — forwards to desktop {local_path}/mcp.",
-        "operationId": "relay_http_mcp_flow_mcp__profile_id__mcp_get",
-        "parameters": [
-          {
-            "name": "profile_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid",
-              "title": "Profile Id"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      },
-      "post": {
-        "tags": [
-          "flow-mcp"
-        ],
-        "summary": "Relay Http Mcp",
-        "description": "Streamable HTTP MCP ingress (S5) — forwards to desktop {local_path}/mcp.",
-        "operationId": "relay_http_mcp_flow_mcp__profile_id__mcp_get",
+        "operationId": "relay_http_mcp_flow_mcp__profile_id__mcp_post",
         "parameters": [
           {
             "name": "profile_id",
@@ -6256,6 +6340,26 @@
           "file"
         ],
         "title": "Body_upload_and_link_document_agent_sessions__session_id__upload_post"
+      },
+      "DesktopAuthExchangeRequest": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Code"
+          },
+          "client_state": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Client State"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "client_state"
+        ],
+        "title": "DesktopAuthExchangeRequest"
       },
       "DocumentAccessMetadataUpdate": {
         "properties": {
